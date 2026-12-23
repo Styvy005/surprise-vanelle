@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4ed">
+  <title>Une surprise pour toi</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 42%,#fff 0,#fff4ed 48%,#ffe4df 100%);color:#32243c;font-family:"Avenir Next",Avenir,system-ui,sans-serif;overflow:hidden}.card{width:min(100%,680px);min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:52px 25px;background:#ffffffd9;border:1px solid #fff;border-radius:32px;box-shadow:0 24px 80px #63344c18;position:relative}.sparkle{font-size:38px;color:#dc5a78;margin-bottom:16px}.heading{font-size:clamp(2.4rem,8vw,5rem);line-height:1.04;letter-spacing:-.065em;font-weight:900;margin:0;max-width:560px}.sub{color:#827486;font-size:1.05rem;margin:17px 0 0}.buttons{display:flex;gap:14px;align-items:center;justify-content:center;min-height:72px;margin-top:32px;position:relative;width:min(100%,440px)}button{font:inherit;font-weight:800;font-size:1rem;border:0;border-radius:999px;padding:15px 32px;cursor:pointer;transition:left .2s ease,top .2s ease,transform .2s,box-shadow .2s}.yes{background:#d64f73;color:white;box-shadow:0 9px 22px #d64f7340;z-index:3}.yes:hover{box-shadow:0 13px 28px #d64f7350}.yes.roaming{position:fixed;margin:0;transform:none!important}.no{background:#f0eaf2;color:#6b5c70}.done{animation:appear .65s ease both}.hidden{display:none!important}.heart{font-size:clamp(3.2rem,10vw,6rem);margin-bottom:20px;animation:bounce 1.8s ease-in-out infinite}.birthday{font-size:clamp(2.6rem,9vw,5.7rem);line-height:1.02;letter-spacing:-.07em;font-weight:950;color:#d64f73;margin:0}.count{height:22px;margin-top:15px;color:#a49aaa;font-size:.83rem}@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes bounce{50%{transform:translateY(-8px) rotate(4deg)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <section id="welcome">
+      <div class="sparkle" aria-hidden="true">✦</div>
+      <h1 class="heading">Styve a une surprise pour toi…</h1>
+      <p class="sub">Tu veux la découvrir ?</p>
+      <div class="buttons" id="buttons">
+        <button class="yes" id="yes" type="button">Oui !</button>
+        <button class="no" id="no" type="button">Non</button>
+      </div>
+      <div class="count" id="count" aria-live="polite"></div>
+    </section>
+    <section id="surprise" class="hidden" aria-live="polite">
+      <div class="heart" aria-hidden="true">🎂</div>
+      <h1 class="birthday">Joyeux anniversaire Vanelle !</h1>
+    </section>
+  </main>
+  <script>
+    const yes=document.querySelector('#yes');
+    const no=document.querySelector('#no');
+    const buttons=document.querySelector('#buttons');
+    const count=document.querySelector('#count');
+    let started=false;
+    function moveYes(){
+      yes.classList.add('roaming');
+      const gap=12;
+      const maxX=Math.max(gap,window.innerWidth-yes.offsetWidth-gap);
+      const maxY=Math.max(gap,window.innerHeight-yes.offsetHeight-gap);
+      yes.style.left=`${gap+Math.random()*(maxX-gap)}px`;
+      yes.style.top=`${gap+Math.random()*(maxY-gap)}px`;
+      if(started)count.textContent='Attrape le « Oui »…';
+    }
+    function showSurprise(){document.querySelector('#welcome').classList.add('hidden');document.querySelector('#surprise').classList.remove('hidden');document.querySelector('#surprise').classList.add('done')}
+    yes.addEventListener('click',()=>{
+      if(started)return;
+      started=true;
+      moveYes();
+      const interval=setInterval(moveYes,520);
+      setTimeout(()=>{clearInterval(interval);showSurprise()},20000);
+    });
+    no.addEventListener('click',moveYes);
+    window.addEventListener('resize',()=>{if(yes.classList.contains('roaming'))moveYes()});
+  </script>
+</body>
+</html>
